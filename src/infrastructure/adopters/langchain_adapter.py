@@ -8,7 +8,7 @@ from langchain_ollama import (
  OllamaEmbeddings
 )
 from langchain_core.documents import Document
-documents = [
+DOC = [
         Document(
             page_content=(
             "Customers can return products "
@@ -82,7 +82,7 @@ class LangchainKnowledgeService:
             model="embeddinggemma:300m-qat-q4_0"
         )
         store = InMemoryVectorStore(embeddings)
-        await store.aadd_documents(documents)
+        await store.aadd_documents(DOC)
 
         return cls(store)
 
@@ -101,7 +101,7 @@ class LangchainKnowledgeService:
         return context, sources
     
     async def ask(self, question: str) -> KnowledgeResponse:
-        context, source = self._prepare_context(question)
+        context, source = await (self._prepare_context(question))
 
 
         answer = await self.chain.ainvoke({
@@ -115,7 +115,7 @@ class LangchainKnowledgeService:
         )
 
     async def stream(self, question: str) -> AsyncIterable[str]:
-        context, _ = self._prepare_context(question)
+        context, _ = await ( self._prepare_context(question))
 
         async for chunk in self.chain.astream({
             "context": context,

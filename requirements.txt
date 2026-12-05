@@ -6,3 +6,4 @@ pydantic
 langgraph
 sqlalchemy
 uvicorn[standard]
+numpy
