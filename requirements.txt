@@ -7,3 +7,4 @@ langgraph
 sqlalchemy
 uvicorn[standard]
 numpy
+pytest
